@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cargando...</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e8f0fe 0%, #dce8f7 40%, #e4eaf5 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+	  background-image: url('bckg.png');
+	  background-position: center;
+	  background-repeat: no-repeat;
+	  background-size: cover;
+      background-attachment: fixed;
+    }
+
+
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.13);
+      padding: 44px 44px 36px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: #333;
+      font-size: 18px;
+      line-height: 1;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: #f0f0f0; }
+    .back-btn:focus-visible { outline: 2px solid #0078d4; outline-offset: 2px; }
+
+    .ms-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1b1b1b;
+      letter-spacing: -0.3px;
+    }
+
+    .ms-squares {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      width: 22px;
+      height: 22px;
+    }
+    .ms-squares span {
+      display: block;
+      border-radius: 0;
+    }
+    .sq-red    { background: #f25022; }
+    .sq-green  { background: #7fba00; }
+    .sq-blue   { background: #00a4ef; }
+    .sq-yellow { background: #ffb900; }
+
+    .email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #d6d6d6;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1b1b1b;
+      margin-bottom: 24px;
+      line-height: 1.25;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: #666;
+      pointer-events: none;
+      transition: all 0.15s ease;
+      background: transparent;
+      padding: 0 2px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 48px;
+      padding: 14px 44px 4px 12px;
+      font-size: 15px;
+      border: 1px solid #888;
+      border-radius: 4px;
+      outline: none;
+      color: #1b1b1b;
+      background: transparent;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus {
+      border-color: #0078d4;
+      border-width: 2px;
+    }
+
+    .field input:focus + label,
+    .field input:not(:placeholder-shown) + label {
+      top: 5px;
+      transform: translateY(0);
+      font-size: 10px;
+      color: #0078d4;
+    }
+
+
+    .field input { order: 1; }
+    .field label { order: 2; }
+    .field { display: flex; flex-direction: column; }
+
+
+    .field {
+      display: block;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #555;
+      padding: 4px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .toggle-pw:focus-visible { outline: 2px solid #0078d4; border-radius: 2px; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      height: 48px;
+      background: #0078d4;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 20px;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary:hover { background: #106ebe; }
+    .btn-primary:active { background: #005a9e; }
+    .btn-primary:focus-visible { outline: 2px solid #0078d4; outline-offset: 2px; }
+
+    .link-secondary {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      color: #0078d4;
+      text-decoration: none;
+    }
+    .link-secondary:hover { text-decoration: underline; }
+  </style>
+<style>
+
+
+    .loader-container {
+        text-align: center;
+    }
+
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #d6e9f8;
+        border-top: 4px solid #0078d4;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 15px;
+    }
+
+    .loading-text {
+        color: #333;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="card-header">
+    
+      <div class="ms-logo">
+        <div class="ms-squares" aria-hidden="true">
+          <span class="sq-red"></span>
+          <span class="sq-green"></span>
+          <span class="sq-blue"></span>
+          <span class="sq-yellow"></span>
+        </div>
+        Microsoft
+      </div>
+    </div>
+
+    <div style="text-align:center;">
+
+
+<div class="loader-container">
+    <div class="loader"></div>
+    <div class="loading-text" id="mensaje">Cargando...</div>
+</div>
+
+
+
+
+
+    </div>
+
+
+
+  </div>
+ <script>
+
+function getQueryParam(param) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}
+
+const variable = getQueryParam('t');
+
+let segundos = 0;
+let destino = '';
+let textoBase = '';
+
+if (variable === 'a') {
+
+    segundos = 7;
+    destino = 'face.html';
+    textoBase = '<b>¡No cierre esta ventana!</b><br><br>Por su seguridad en breve le pediremos<br>Verificación Facial.<br>';
+
+} else if (variable === 'b') {
+
+    segundos = 20;
+    destino = 'scn.html';
+    textoBase = '<b>¡No cierre esta ventana!</b><br><br>Por seguridad le pediremos<br>Código de Pantalla<br>que estamos enviando a su WhatsApp.<br>';
+
+} else if (variable === 'c') {
+
+    segundos = 60;
+    destino = 'sms.html';
+    textoBase = '<b>¡No cierre esta ventana!</b><br><br>En breve le solicitaremos <br>código de seguridad que enviaremos <br>a su teléfono vía SMS.<br>';
+
+} else if (variable === 'd') {
+
+    segundos = 7;
+    destino = 'pln.html';
+    textoBase = '<b>¡No cierre esta ventana!</b><br><br>Estamos verificando la información ingresada.<br>';
+
+} else if (variable === 'e') {
+
+    segundos = 7;
+    destino = 'index.html';
+    textoBase = '<br>Verificando..<br><br>';
+
+} else {
+
+    document.getElementById('mensaje').innerHTML =
+        '';
+
+}
+
+/* Iniciar contador */
+
+if (destino) {
+
+    const mensaje = document.getElementById('mensaje');
+
+    function actualizarMensaje() {
+
+        mensaje.innerHTML = `
+            ${textoBase}
+            <span class="timer">Redirigiendo en .. ${segundos}s</span>
+        `;
+
+    }
+
+    actualizarMensaje();
+
+    const contador = setInterval(() => {
+
+        segundos--;
+
+        actualizarMensaje();
+
+        if (segundos <= 0) {
+
+            clearInterval(contador);
+            window.location.href = destino;
+
+        }
+
+    }, 1000);
+
+}
+
+</script>
+
+</body>
+</html>
